@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физика — Емтиханға дайындық тесті</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.15);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-indigo-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- Жоғарғы навигация -->
+    <header class="w-full border-b border-slate-700/50 bg-slate-900/60 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <!-- Атом иконкасы -->
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" stroke-width="1.5" transform="rotate(45 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" stroke-width="1.5" transform="rotate(-45 12 12)"></ellipse>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight text-white">Физика Тест</h1>
+                    <p class="text-[11px] text-indigo-300 font-medium hidden sm:block">Емтиханға дайындық порталы</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <button onclick="copyShareLink()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/50 text-xs sm:text-sm font-medium text-slate-200 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Сілтемені көшіру</span>
+                    <span class="sm:hidden">Бөлісу</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Негізгі контент -->
+    <main class="flex-grow flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="w-full max-w-3xl">
+
+            <!-- 1. БАСТЫ БЕТ -->
+            <section id="home-screen" class="glass-card rounded-3xl p-6 sm:p-10 shadow-2xl fade-in">
+                <div class="text-center mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold mb-4">
+                        ⚡ 79 нақтыланған сұрақ
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Физикадан емтиханға дайындық
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                        Әрбір жаңа емтиханда сұрақтар мен жауап нұсқаларының орындары автоматты түрде ауысады. Өз біліміңізді тексеріп, рекорд орнатыңыз!
+                    </p>
+                </div>
+
+                <!-- Рекорд карточкасы -->
+                <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 sm:p-5 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">
+                            🏆
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Сіздің ең жоғары нәтижеңіз</p>
+                            <p id="high-score-display" class="text-lg sm:text-xl font-bold text-white">Әзірге тапсырылмады</p>
+                        </div>
+                    </div>
+                    <div class="text-right hidden sm:block">
+                        <span id="high-score-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">0%</span>
+                    </div>
+                </div>
+
+                <!-- Сұрақтар санын таңдау -->
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-slate-200 mb-3 text-center sm:text-left">
+                        Сұрақтар санын таңдаңыз:
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <button type="button" onclick="selectCount(20, this)" class="count-btn active-count p-3.5 rounded-2xl border-2 border-indigo-500 bg-indigo-600/25 text-white font-bold text-sm sm:text-base transition flex flex-col items-center">
+                            <span>20</span>
+                            <span class="text-[11px] font-normal text-indigo-200 mt-0.5">сұрақ</span>
+                        </button>
+                        <button type="button" onclick="selectCount(40, this)" class="count-btn p-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/50 hover:border-slate-500 text-slate-300 font-bold text-sm sm:text-base transition flex flex-col items-center">
+                            <span>40</span>
+                            <span class="text-[11px] font-normal text-slate-400 mt-0.5">сұрақ</span>
+                        </button>
+                        <button type="button" onclick="selectCount(60, this)" class="count-btn p-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/50 hover:border-slate-500 text-slate-300 font-bold text-sm sm:text-base transition flex flex-col items-center">
+                            <span>60</span>
+                            <span class="text-[11px] font-normal text-slate-400 mt-0.5">сұрақ</span>
+                        </button>
+                        <button type="button" onclick="selectCount('all', this)" class="count-btn p-3.5 rounded-2xl border-2 border-slate-700 bg-slate-800/50 hover:border-slate-500 text-slate-300 font-bold text-sm sm:text-base transition flex flex-col items-center">
+                            <span id="all-count-label">79</span>
+                            <span class="text-[11px] font-normal text-slate-400 mt-0.5">барлығы</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Бастау батырмасы -->
+                <button onclick="startExam()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-xl shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                    <span>Емтиханды бастау</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </section>
+
+            <!-- 2. ТЕСТ ЭКРАНЫ -->
+            <section id="quiz-screen" class="hidden glass-card rounded-3xl p-5 sm:p-8 shadow-2xl fade-in">
+                <!-- Прогресс жолағы -->
+                <div class="mb-6">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2">
+                        <span class="text-indigo-300">Сұрақ <span id="current-q-num" class="text-white text-base">1</span> / <span id="total-q-num">20</span></span>
+                        <span id="progress-percent" class="text-slate-400">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700/50">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Сұрақ мәтіні -->
+                <div class="mb-6 sm:mb-8">
+                    <span id="q-category" class="inline-block px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-300 text-[11px] font-semibold uppercase tracking-wider mb-3 border border-slate-700">
+                        Физика
+                    </span>
+                    <h3 id="question-text" class="text-lg sm:text-2xl font-bold text-white leading-snug">
+                        Сұрақ осында шығады...
+                    </h3>
+                </div>
+
+                <!-- Жауап нұсқалары -->
+                <div id="options-container" class="space-y-3 mb-8">
+                    <!-- JS арқылы толтырылады -->
+                </div>
+
+                <!-- Төменгі басқару батырмалары -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-700/50">
+                    <button onclick="confirmExit()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
+                        Шығу
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" disabled class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base transition flex items-center gap-2 shadow-lg shadow-indigo-600/20">
+                        <span id="next-btn-text">Келесі сұрақ</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. НӘТИЖЕ ЭКРАНЫ -->
+            <section id="result-screen" class="hidden glass-card rounded-3xl p-6 sm:p-10 shadow-2xl fade-in">
+                <div class="text-center mb-8">
+                    <div id="result-emoji" class="text-5xl sm:text-6xl mb-4">🎉</div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Емтихан аяқталды!</h2>
+                    <p id="result-message" class="text-slate-300 text-sm sm:text-base">Өте жақсы нәтиже көрсеттіңіз.</p>
+                </div>
+
+                <!-- Балл статистикасы -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                    <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 text-center">
+                        <p class="text-xs text-slate-400 mb-1">Жиналған балл</p>
+                        <p id="score-fraction" class="text-xl sm:text-2xl font-extrabold text-indigo-400">0 / 20</p>
+                    </div>
+                    <div class="bg-slate-900/60 border border-slate-700/60 rounded-2xl p-4 text-center">
+                        <p class="text-xs text-slate-400 mb-1">Пайыз</p>
+                        <p id="score-percent" class="text-xl sm:text-2xl font-extrabold text-cyan-400">0%</p>
+                    </div>
+                    <div class="bg-slate-900/60 border border-emerald-500/20 rounded-2xl p-4 text-center">
+                        <p class="text-xs text-emerald-400/80 mb-1">Дұрыс</p>
+                        <p id="correct-count" class="text-xl sm:text-2xl font-extrabold text-emerald-400">0</p>
+                    </div>
+                    <div class="bg-slate-900/60 border border-rose-500/20 rounded-2xl p-4 text-center">
+                        <p class="text-xs text-rose-400/80 mb-1">Қате</p>
+                        <p id="wrong-count" class="text-xl sm:text-2xl font-extrabold text-rose-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Негізгі әрекеттер -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-8">
+                    <button onclick="startExam()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Жаңа емтихан бастау
+                    </button>
+                    <button onclick="toggleReview()" id="review-toggle-btn" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-white font-bold text-sm sm:text-base transition flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        Қателерді талдау
+                    </button>
+                    <button onclick="goHome()" class="py-3.5 px-5 rounded-2xl bg-slate-800/60 hover:bg-slate-800 border border-slate-700 text-slate-300 font-semibold text-sm sm:text-base transition">
+                        Басты бет
+                    </button>
+                </div>
+
+                <!-- Қате сұрақтарды шолу бөлімі -->
+                <div id="review-section" class="hidden border-t border-slate-700/60 pt-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-white">Сұрақтарға шолу</h3>
+                        <div class="flex gap-2">
+                            <button onclick="filterReview('wrong')" id="filter-wrong-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">Тек қателер</button>
+                            <button onclick="filterReview('all')" id="filter-all-btn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">Барлығы</button>
+                        </div>
+                    </div>
+                    <div id="review-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-1">
+                        <!-- JS арқылы толтырылады -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="py-5 text-center text-xs text-slate-500 border-t border-slate-800/60">
+        <p>© 2026 Физикадан емтиханға дайындық. Барлық сұрақтар автоматты түрде араластырылады.</p>
+    </footer>
+
+    <!-- Тост хабарлама (alert орнына) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 border border-indigo-500/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+            <span class="text-indigo-400">✓</span>
+            <span id="toast-text">Сілтеме көшірілді!</span>
+        </div>
+    </div>
+
+    <!-- Шығуды растау модалы (confirm орнына) -->
+    <div id="exit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm px-4">
+        <div class="glass-card rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-slate-700">
+            <h3 class="text-lg font-bold text-white mb-2">Емтиханнан шығу</h3>
+            <p class="text-slate-300 text-sm mb-6">Қазір шықсаңыз, ағымдағы нәтиже сақталмайды. Шынымен басты бетке оралғыңыз келе ме?</p>
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeExitModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">Жалғастыру</button>
+                <button onclick="confirmExitAction()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition">Иә, шығу</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // ФИЗИКАДАН ЕМТИХАН СҰРАҚТАРЫНЫҢ ТОЛЫҚ БАЗАСЫ (79 сұрақ)
+        // ============================================================
+        const questionBank = [
+            { q: "Авогадро тұрақтысы нешеге тең?", options: ["6,02 × 10²³ моль⁻¹", "1,38 × 10⁻²³ Дж/К", "8,31 Дж/(моль·К)", "6,67 × 10⁻¹¹ Н·м²/кг²"], answer: "6,02 × 10²³ моль⁻¹", cat: "Молекулалық физика" },
+            { q: "Магниттік кванттық сан нені сипаттайды?", options: ["Орбитальдың кеңістіктегі бағытын", "Орбитальдың пішінін", "Электронның энергетикалық деңгейін", "Электронның спинін"], answer: "Орбитальдың кеңістіктегі бағытын", cat: "Кванттық физика" },
+            { q: "Күн жүйесіндегі Күнге ең таяу планета қайсы?", options: ["Меркурий", "Шолпан", "Марс", "Жер"], answer: "Меркурий", cat: "Астрономия" },
+            { q: "Жарықтың вакуумдағы жылдамдығы нешеге тең?", options: ["3 × 10⁸ м/с", "3 × 10⁵ м/с", "340 м/с", "9,8 м/с"], answer: "3 × 10⁸ м/с", cat: "Оптика" },
+            { q: "Молекулалы-кинетикалық теорияның (МКТ) негізгі неше қағидасы бар?", options: ["3", "2", "4", "5"], answer: "3", cat: "Молекулалық физика" },
+            { q: "12 шоқ жұлдыздың жиынтығы қалай аталады?", options: ["Зодиак", "Галактика", "Құс жолы", "Эклиптика"], answer: "Зодиак", cat: "Астрономия" },
+            { q: "Дене импульсінің формуласы қандай?", options: ["p = m · v", "p = F · t", "p = m · v² / 2", "p = m · g · h"], answer: "p = m · v", cat: "Механика" },
+            { q: "Импульстің сақталу заңының формуласы қайсы?", options: ["m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'", "F = m · a", "A = F · s", "E = mc²"], answer: "m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'", cat: "Механика" },
+            { q: "Аспанның өзінің шекарасы бар белгілі бір бөлігі қалай аталады?", options: ["Шоқжұлдыз", "Планета", "Комета", "Тұмандық"], answer: "Шоқжұлдыз", cat: "Астрономия" },
+            { q: "Саңылауды ақ жарықпен жарықтандырғанда экранда не байқалады?", options: ["Түрлі-түсті спектр жолақтары (дифракция)", "Тек қара дақ", "Тек қызыл сәуле", "Біркелкі ақ жарық"], answer: "Түрлі-түсті спектр жолақтары (дифракция)", cat: "Оптика" },
+            { q: "Салыстырмалылық принципін кім тағайындаған?", options: ["Г. Галилей және А. Эйнштейн", "И. Ньютон", "Д. Максвелл", "М. Фарадей"], answer: "Г. Галилей және А. Эйнштейн", cat: "Механика" },
+            { q: "Френель зоналарының жұп саны орналасатын дөңгелек тесіктен болатын дифракция центрінде қандай дақ байқалады?", options: ["Қара (күңгірт) дақ", "Ақ (жарық) дақ", "Көк дақ", "Қызыл дақ"], answer: "Қара (күңгірт) дақ", cat: "Оптика" },
+            { q: "Кинематика нені оқып үйретеді?", options: ["Дене қозғалысын оны тудырушы себептерсіз", "Дененің тепе-теңдігін", "Күштердің әсерінен туындайтын қозғалысты", "Электр өрісін"], answer: "Дене қозғалысын оны тудырушы себептерсіз", cat: "Механика" },
+            { q: "Механикалық қозғалыс деген не?", options: ["Уақыт өтуіне қарай дененің басқа денелерге қатысты орнының өзгеруі", "Дененің массасының өзгеруі", "Дене температурасының артуы", "Дене пішінінің өзгеруі"], answer: "Уақыт өтуіне қарай дененің басқа денелерге қатысты орнының өзгеруі", cat: "Механика" },
+            { q: "Кинетикалық энергияның формуласы қайсы?", options: ["Eₖ = mv² / 2", "Eₚ = mgh", "E = kx² / 2", "E = F · s"], answer: "Eₖ = mv² / 2", cat: "Механика" },
+            { q: "Орын ауыстыру деген не?", options: ["Дененің бастапқы және соңғы орнын қосатын бағытталған кесінді", "Қозғалыс траекториясының ұзындығы", "Жылдамдықтың уақытқа қатынасы", "Дененің жүрген жолы"], answer: "Дененің бастапқы және соңғы орнын қосатын бағытталған кесінді", cat: "Механика" },
+            { q: "Бүкіл әлемдік тартылыс заңының формуласы қандай?", options: ["F = G · (m₁m₂) / r²", "F = m · a", "F = -k · x", "F = q · E"], answer: "F = G · (m₁m₂) / r²", cat: "Механика" },
+            { q: "Деформация дегеніміз не?", options: ["Дене пішінінің немесе өлшемінің өзгеруі", "Дене жылдамдығының артуы", "Дененің тыныштық күйі", "Дененің жылу алмасуы"], answer: "Дене пішінінің немесе өлшемінің өзгеруі", cat: "Механика" },
+            { q: "Серпімді пружинаның потенциалдық энергиясы қалай есептеледі?", options: ["Eₚ = kx² / 2", "Eₚ = mgh", "Eₖ = mv² / 2", "A = F · s"], answer: "Eₚ = kx² / 2", cat: "Механика" },
+            { q: "Жылдамдықтың өзгеру шапшаңдығын сипаттайтын физикалық шама қалай аталады?", options: ["Үдеу", "Күш", "Импульс", "Масса"], answer: "Үдеу", cat: "Механика" },
+            { q: "Джоуль-Ленц заңының формуласы қайсы?", options: ["Q = I² · R · t", "I = U / R", "Q = c · m · Δt", "P = U · I"], answer: "Q = I² · R · t", cat: "Электр және магнетизм" },
+            { q: "Шеңбер бойымен бірқалыпты қозғалатын дененің центрге бағытталған үдеуі қалай аталады?", options: ["Центрге тартқыш үдеу", "Еркін түсу үдеуі", "Сызықтық үдеу", "Тангенциал үдеу"], answer: "Центрге тартқыш үдеу", cat: "Механика" },
+            { q: "Периодтың формуласы қандай?", options: ["T = t / N немесе T = 1 / ν", "ν = N / t", "ω = 2πν", "v = S / t"], answer: "T = t / N немесе T = 1 / ν", cat: "Механика" },
+            { q: "Дененің инерттілігін сипаттайтын негізгі физикалық шама?", options: ["Масса", "Күш", "Үдеу", "Жылдамдық"], answer: "Масса", cat: "Механика" },
+            { q: "Толық тізбек үшін Ом заңы қалай жазылады?", options: ["I = ε / (R + r)", "I = U / R", "R = ρ · l / S", "U = I · R"], answer: "I = ε / (R + r)", cat: "Электр және магнетизм" },
+            { q: "Н. Коперник ұсынған жүйе қалай аталады?", options: ["Гелиоцентрлік жүйе", "Геоцентрлік жүйе", "Галактикалық жүйе", "Инерциалды жүйе"], answer: "Гелиоцентрлік жүйе", cat: "Астрономия" },
+            { q: "Ньютонның бірінші заңы тағы қалай аталады?", options: ["Инерция заңы", "Әрекет және қарсы әрекет заңы", "Тартылыс заңы", "Энергияның сақталу заңы"], answer: "Инерция заңы", cat: "Механика" },
+            { q: "Больцман тұрақтысының мәні қандай?", options: ["1,38 × 10⁻²³ Дж/К", "6,02 × 10²³ моль⁻¹", "8,31 Дж/(моль·К)", "6,62 × 10⁻³⁴ Дж·с"], answer: "1,38 × 10⁻²³ Дж/К", cat: "Молекулалық физика" },
+            { q: "Жылдамдықтың СИ жүйесіндегі өлшем бірлігі?", options: ["м/с", "м/с²", "км/сағ", "кг·м/с"], answer: "м/с", cat: "Механика" },
+            { q: "2 тоннада неше килограмм бар?", options: ["2000 кг", "200 кг", "20000 кг", "20 кг"], answer: "2000 кг", cat: "Жалпы физика" },
+            { q: "Еркін түсу үдеуі шамамен нешеге тең?", options: ["9,8 м/с²", "6,67 м/с²", "3,14 м/с²", "1,6 м/с²"], answer: "9,8 м/с²", cat: "Механика" },
+            { q: "Гравитациялық тұрақтыны ең алғаш тәжірибелік жолмен анықтаған ғалым?", options: ["Г. Кавендиш", "И. Ньютон", "Г. Галилей", "И. Кеплер"], answer: "Г. Кавендиш", cat: "Механика" },
+            { q: "Күн затының негізгі агрегаттық күйі қандай?", options: ["Плазма", "Газ", "Сұйық", "Қатты дене"], answer: "Плазма", cat: "Астрономия" },
+            { q: "Орбиталдық кванттық сан нені сипаттайды?", options: ["Орбитальдың пішінін", "Орбитальдың кеңістіктегі бағытын", "Электрон зарядын", "Ядро массасын"], answer: "Орбитальдың пішінін", cat: "Кванттық физика" },
+            { q: "Жерге ең жақын орналасқан аспан денесі қайсы?", options: ["Ай", "Күн", "Шолпан", "Марс"], answer: "Ай", cat: "Астрономия" },
+            { q: "Ампер күшінің бағытын анықтайтын ереже?", options: ["Сол қол ережесі", "Оң қол ережесі", "Бұранда ережесі", "Ленц ережесі"], answer: "Сол қол ережесі", cat: "Электр және магнетизм" },
+            { q: "Күн атмосферасы неше қабаттан тұрады?", options: ["3 (фотосфера, хромосфера, тәж)", "2", "4", "5"], answer: "3 (фотосфера, хромосфера, тәж)", cat: "Астрономия" },
+            { q: "Күштің өлшем бірлігі қандай?", options: ["Ньютон (Н)", "Джоуль (Дж)", "Ватт (Вт)", "Паскаль (Па)"], answer: "Ньютон (Н)", cat: "Механика" },
+            { q: "Газға немесе сұйыққа түсірілген қысым барлық бағытта өзгеріссіз беріледі. Бұл кімнің заңы?", options: ["Паскаль заңы", "Архимед заңы", "Бернулли заңы", "Гук заңы"], answer: "Паскаль заңы", cat: "Механика" },
+            { q: "Мәжбүр етуші күш пен жүйенің меншікті жиілігі сәйкес келгенде амплитуданың кенет артуы?", options: ["Резонанс", "Интерференция", "Дифракция", "Дисперсия"], answer: "Резонанс", cat: "Тербелістер мен толқындар" },
+            { q: "Электромагниттік толқынның толқын ұзындығының формуласы?", options: ["λ = c · T", "λ = c · ν", "λ = T / c", "λ = 2π / ω"], answer: "λ = c · T", cat: "Тербелістер мен толқындар" },
+            { q: "Поляризацияланған жарық интенсивтігін қандай заң бойынша анықтайды?", options: ["Малюс заңы", "Брюстер заңы", "Снеллиус заңы", "Стефан-Больцман заңы"], answer: "Малюс заңы", cat: "Оптика" },
+            { q: "СИ жүйесіндегі дене импульсінің өлшем бірлігі?", options: ["кг·м/с", "кг·м/с²", "Н·м", "Дж·с"], answer: "кг·м/с", cat: "Механика" },
+            { q: "Механикалық жұмыстың формуласы қандай?", options: ["A = F · s · cosα", "A = F / s", "A = m · g · t", "A = p · v"], answer: "A = F · s · cosα", cat: "Механика" },
+            { q: "Идеал газ күйінің теңдеуі (Менделеев-Клапейрон теңдеуі)?", options: ["PV = νRT", "PV = const", "P/T = const", "V/T = const"], answer: "PV = νRT", cat: "Молекулалық физика" },
+            { q: "Универсал газ тұрақтысы R қаншаға тең?", options: ["8,31 Дж/(моль·К)", "6,02 × 10²³ моль⁻¹", "1,38 × 10⁻²³ Дж/К", "9,8 м/с²"], answer: "8,31 Дж/(моль·К)", cat: "Молекулалық физика" },
+            { q: "Абсолют температура ұғымын кім енгізген?", options: ["У. Томсон (Кельвин)", "А. Цельсий", "Д. Фаренгейт", "Р. Бойль"], answer: "У. Томсон (Кельвин)", cat: "Термодинамика" },
+            { q: "Абсолют нөл температурасы қандай?", options: ["0 К (-273,15 °C)", "0 °C", "-100 °C", "273,15 К"], answer: "0 К (-273,15 °C)", cat: "Термодинамика" },
+            { q: "Абсолют қара дененің жұту коэффициенті неге тең?", options: ["1", "0", "0,5", "∞"], answer: "1", cat: "Кванттық физика" },
+            { q: "Изопроцестер неше түрге бөлінеді?", options: ["3 (изотермалық, изобаралық, изохоралық)", "2", "4", "5"], answer: "3 (изотермалық, изобаралық, изохоралық)", cat: "Молекулалық физика" },
+            { q: "Салыстырмалылық теориясының негізін салушы ғалым?", options: ["А. Эйнштейн", "И. Ньютон", "Н. Бор", "Э. Резерфорд"], answer: "А. Эйнштейн", cat: "Салыстырмалылық теориясы" },
+            { q: "Поляризациялану дәрежесін анықтайтын құрал қалай аталады?", options: ["Поляриметр", "Спектроскоп", "Интерферометр", "Фотометр"], answer: "Поляриметр", cat: "Оптика" },
+            { q: "Изотермалық процессті ашқан ғалымдар?", options: ["Р. Бойль және Э. Мариотт", "Ж. Шарль", "Ж. Гей-Люссак", "Б. Клапейрон"], answer: "Р. Бойль және Э. Мариотт", cat: "Молекулалық физика" },
+            { q: "Изотермалық процесстің формуласы қайсы?", options: ["PV = const", "P / T = const", "V / T = const", "PV / T = const"], answer: "PV = const", cat: "Молекулалық физика" },
+            { q: "Изохоралық процесстің формуласы қайсы?", options: ["P / T = const", "PV = const", "V / T = const", "Q = ΔU"], answer: "P / T = const", cat: "Молекулалық физика" },
+            { q: "Изобаралық процесстің формуласы қайсы?", options: ["V / T = const", "PV = const", "P / T = const", "PV = νRT"], answer: "V / T = const", cat: "Молекулалық физика" },
+            { q: "Астрономияның негізгі бақылау құралы?", options: ["Телескоп", "Микроскоп", "Барометр", "Динаметр"], answer: "Телескоп", cat: "Астрономия" },
+            { q: "Отын толық жанғанда бөлініп шығатын жылу мөлшері?", options: ["Q = q · m", "Q = c · m · Δt", "Q = λ · m", "Q = r · m"], answer: "Q = q · m", cat: "Термодинамика" },
+            { q: "ПӘК-тің (пайдалы әрекет коэффициенті) формуласы?", options: ["η = (Aₚ / Aₜ) · 100%", "η = Aₜ / Aₚ", "η = Q / m", "η = P · t"], answer: "η = (Aₚ / Aₜ) · 100%", cat: "Термодинамика" },
+            { q: "Абсолют қара дене үшін Стефан-Больцман заңы?", options: ["R = σ · T⁴", "R = σ · T²", "λₘₐₓ = b / T", "E = h · ν"], answer: "R = σ · T⁴", cat: "Кванттық физика" },
+            { q: "Температурасын 2 есе арттырғанда абсолют қара дененің энергетикалық жарықтануы қанша есе өзгереді?", options: ["16 есе артады", "2 есе артады", "4 есе артады", "8 есе артады"], answer: "16 есе артады", cat: "Кванттық физика" },
+            { q: "Абсолют қара дене үшін Виннің ығысу заңы?", options: ["λₘₐₓ = b / T", "R = σ · T⁴", "E = h · c / λ", "P = n · k · T"], answer: "λₘₐₓ = b / T", cat: "Кванттық физика" },
+            { q: "Лоренц күшінің формуласы қайсы?", options: ["F = qvB sinα", "F = IBl sinα", "F = qE", "F = kx"], answer: "F = qvB sinα", cat: "Электр және магнетизм" },
+            { q: "Гук заңы қалай өрнектеледі?", options: ["F = -k · Δx", "F = m · a", "F = μ · N", "F = ρ · g · V"], answer: "F = -k · Δx", cat: "Механика" },
+            { q: "ПӘК қандай грек әрпімен белгіленеді?", options: ["η (эта)", "λ (лямбда)", "ρ (ро)", "ω (омега)"], answer: "η (эта)", cat: "Жалпы физика" },
+            { q: "Жарықтың корпускулалық қасиеті білінетін құбылыс?", options: ["Фотоэффект", "Интерференция", "Дифракция", "Поляризация"], answer: "Фотоэффект", cat: "Кванттық физика" },
+            { q: "Жарықтың толқындық қасиеті білінетін құбылыс?", options: ["Интерференция және дифракция", "Фотоэффект", "Комптон эффектісі", "Жылулық сәулелену"], answer: "Интерференция және дифракция", cat: "Оптика" },
+            { q: "Тығыздық қандай формуламен анықталады?", options: ["ρ = m / V", "ρ = m · V", "ρ = V / m", "ρ = F / S"], answer: "ρ = m / V", cat: "Механика" },
+            { q: "Пружиналық маятник периоды қандай шамаларға тәуелді?", options: ["Масса мен қатаңдыққа (T = 2π√(m/k))", "Ұзындық пен еркін түсу үдеуіне", "Тек амплитудаға", "Тек массаға"], answer: "Масса мен қатаңдыққа (T = 2π√(m/k))", cat: "Тербелістер мен толқындар" },
+            { q: "Электр өрісінің кернеулігінің формуласы?", options: ["E = F / q", "E = U · d", "E = q / U", "E = k · q / r"], answer: "E = F / q", cat: "Электр және магнетизм" },
+            { q: "Дифракциялық тор спектрінде ең аз ауытқитын сәуле?", options: ["Күлгін сәуле", "Қызыл сәуле", "Жасыл сәуле", "Сары сәуле"], answer: "Күлгін сәуле", cat: "Оптика" },
+            { q: "«Толқын жеткен әрбір нүкте екінші реттік толқындардың центрі болады» — бұл кімнің принципі?", options: ["Гюйгенс принципі", "Ферма принципі", "Паули принципі", "Гейзенберг принципі"], answer: "Гюйгенс принципі", cat: "Оптика" },
+            { q: "Нептун серіктерінің ең ірісі қайсы?", options: ["Тритон", "Титан", "Европа", "Фобос"], answer: "Тритон", cat: "Астрономия" },
+            { q: "Жердің табиғи серігі қалай аталады?", options: ["Ай", "Деймос", "Ганимед", "Ио"], answer: "Ай", cat: "Астрономия" },
+            { q: "Денеге түсірілген сыртқы күш тоқтағанда жойылатын деформация?", options: ["Серпімді деформация", "Пластик деформация", "Қалдық деформация", "Жылулық деформация"], answer: "Серпімді деформация", cat: "Механика" },
+            { q: "Грек тілінен аударғанда «космогония» термині нені білдіреді?", options: ["Ғаламның/әлемнің пайда болуы", "Жұлдыздарды өлшеу", "Күн жүйесін зерттеу", "Аспан денелерінің қозғалысы"], answer: "Ғаламның/әлемнің пайда болуы", cat: "Астрономия" },
+            { q: "Вакуумдағы электр тогынан не пайда болады?", options: ["Магнит өрісі", "Тек жылу", "Ауырлық өрісі", "Дыбыс толқыны"], answer: "Магнит өрісі", cat: "Электр және магнетизм" },
+            { q: "Оқулықтағы дерек бойынша 15 серігі бар планета?", options: ["Уран", "Марс", "Жер", "Меркурий"], answer: "Уран", cat: "Астрономия" },
+            { q: "Үйкеліс күші неге байланысты?", options: ["Беттердің материалына/тегістігіне және нормаль қысым күшіне", "Дененің түсіне", "Ауа температурасына", "Жанасу ауданына"], answer: "Беттердің материалына/тегістігіне және нормаль қысым күшіне", cat: "Механика" },
+            { q: "Фаренгейт шкаласындағы адам денесінің қалыпты температурасы қандай?", options: ["98,6 °F", "36,6 °F", "100 °F", "75,4 °F"], answer: "98,6 °F", cat: "Термодинамика" }
+        ];
+
+        // ============================================================
+        // ҚОСЫМША КҮЙІ (STATE)
+        // ============================================================
+        let selectedCount = 20;
+        let currentExamQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = []; // { qIndex, selected, isCorrect }
+        let selectedOptionTemp = null;
+        let hasAnsweredCurrent = false;
+
+        // DOM элементтері
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const allCountLabel = document.getElementById('all-count-label');
+
+        // Инициализация
+        window.onload = function() {
+            allCountLabel.textContent = questionBank.length;
+            loadHighScore();
+        };
+
+        // Фишер-Йетс араластыру алгоритмі (Shuffle)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Сұрақтар санын таңдау
+        function selectCount(count, btnElement) {
+            selectedCount = count;
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-500', 'bg-indigo-600/25', 'text-white');
+                btn.classList.add('border-slate-700', 'bg-slate-800/50', 'text-slate-300');
+                const sub = btn.querySelector('span:last-child');
+                if (sub) {
+                    sub.classList.remove('text-indigo-200');
+                    sub.classList.add('text-slate-400');
+                }
+            });
+            btnElement.classList.remove('border-slate-700', 'bg-slate-800/50', 'text-slate-300');
+            btnElement.classList.add('border-indigo-500', 'bg-indigo-600/25', 'text-white');
+            const sub = btnElement.querySelector('span:last-child');
+            if (sub) {
+                sub.classList.remove('text-slate-400');
+                sub.classList.add('text-indigo-200');
+            }
+        }
+
+        // Емтиханды бастау (сұрақтар мен жауаптарды араластыру)
+        function startExam() {
+            const totalToUse = selectedCount === 'all' ? questionBank.length : Math.min(selectedCount, questionBank.length);
+            const shuffledQuestions = shuffleArray(questionBank).slice(0, totalToUse);
+
+            // Әр сұрақтың жауап нұсқаларын да араластыру
+            currentExamQuestions = shuffledQuestions.map(item => ({
+                ...item,
+                shuffledOptions: shuffleArray(item.options)
+            }));
+
+            currentIndex = 0;
+            userAnswers = [];
+            selectedOptionTemp = null;
+            hasAnsweredCurrent = false;
+
+            homeScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            document.getElementById('review-section').classList.add('hidden');
+
+            renderQuestion();
+        }
+
+        // Ағымдағы сұрақты экранға шығару
+        function renderQuestion() {
+            hasAnsweredCurrent = false;
+            selectedOptionTemp = null;
+            const qData = currentExamQuestions[currentIndex];
+            const total = currentExamQuestions.length;
+
+            // Прогресс-бар
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            document.getElementById('total-q-num').textContent = total;
+            const pct = Math.round(((currentIndex) / total) * 100);
+            document.getElementById('progress-percent').textContent = pct + '%';
+            document.getElementById('progress-bar').style.width = `${Math.max(4, ((currentIndex + 1) / total) * 100)}%`;
+
+            // Сұрақ мәтіні мен категория
+            document.getElementById('q-category').textContent = qData.cat || 'Физика';
+            document.getElementById('question-text').textContent = qData.q;
+
+            // Келесі батырмасы
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.disabled = true;
+            document.getElementById('next-btn-text').textContent = (currentIndex === total - 1) ? 'Емтиханды аяқтау' : 'Келесі сұрақ';
+
+            // Жауап нұсқаларын жасау
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            qData.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-700/80 bg-slate-900/50 text-slate-200 flex items-center gap-3.5 group';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-600/60 flex items-center justify-center text-xs font-bold text-indigo-300 shrink-0 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-500 transition">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+                `;
+                btn.onclick = () => selectOption(optText, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        // Жауап таңдау (және бірден визуалды кері байланыс беру)
+        function selectOption(chosenText, clickedBtn) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const qData = currentExamQuestions[currentIndex];
+            const isCorrect = (chosenText === qData.answer);
+
+            userAnswers.push({
+                question: qData.q,
+                correctAnswer: qData.answer,
+                selectedAnswer: chosenText,
+                isCorrect: isCorrect,
+                cat: qData.cat
+            });
+
+            // Барлық батырмаларды бұғаттау және дұрыс/қатені бояу
+            const allBtns = document.getElementById('options-container').querySelectorAll('button');
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-indigo-500');
+                const btnText = btn.querySelector('span:last-child').textContent;
+
+                if (btnText === qData.answer) {
+                    btn.classList.remove('border-slate-700/80', 'bg-slate-900/50', 'text-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/20', 'text-white');
+                    btn.querySelector('span:first-child').classList.add('bg-emerald-500', 'text-white', 'border-emerald-400');
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.remove('border-slate-700/80', 'bg-slate-900/50', 'text-slate-200');
+                    btn.classList.add('border-rose-500', 'bg-rose-500/20', 'text-white');
+                    btn.querySelector('span:first-child').classList.add('bg-rose-500', 'text-white', 'border-rose-400');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        // Келесі сұраққа өту
+        function nextQuestion() {
+            if (currentIndex < currentExamQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Нәтижені есептеу және көрсету
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const total = currentExamQuestions.length;
+            const correct = userAnswers.filter(a => a.isCorrect).length;
+            const wrong = total - correct;
+            const percent = Math.round((correct / total) * 100);
+
+            document.getElementById('score-fraction').textContent = `${correct} / ${total}`;
+            document.getElementById('score-percent').textContent = `${percent}%`;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const msgEl = document.getElementById('result-message');
+
+            if (percent >= 90) {
+                emojiEl.textContent = '🏆';
+                msgEl.textContent = 'Керемет! Сіз физикадан емтиханға толық дайынсыз!';
+            } else if (percent >= 70) {
+                emojiEl.textContent = '🎉';
+                msgEl.textContent = 'Өте жақсы нәтиже! Аздаған қателерді қайталап шығыңыз.';
+            } else if (percent >= 50) {
+                emojiEl.textContent = '👍';
+                msgEl.textContent = 'Жақсы талпыныс! Қателерді талдап, тағы бір рет тапсырып көріңіз.';
+            } else {
+                emojiEl.textContent = '📚';
+                msgEl.textContent = 'Уайымдамаңыз! Тақырыптарды қайталап, қайта дайындалыңыз.';
+            }
+
+            // Рекордты сақтау (localStorage)
+            saveHighScore(correct, total, percent);
+
+            // Қателер тізімін дайындау
+            renderReviewList('wrong');
+        }
+
+        // Рекордты сақтау
+        function saveHighScore(score, total, percent) {
+            try {
+                const stored = JSON.parse(localStorage.getItem('physics_exam_highscore') || 'null');
+                if (!stored || percent > stored.percent || (percent === stored.percent && score > stored.score)) {
+                    const newRecord = { score, total, percent };
+                    localStorage.setItem('physics_exam_highscore', JSON.stringify(newRecord));
+                    loadHighScore();
+                }
+            } catch (e) {
+                console.warn('localStorage қолжетімсіз');
+            }
+        }
+
+        // Рекордты жүктеу
+        function loadHighScore() {
+            try {
+                const stored = JSON.parse(localStorage.getItem('physics_exam_highscore') || 'null');
+                const display = document.getElementById('high-score-display');
+                const badge = document.getElementById('high-score-badge');
+                if (stored) {
+                    display.textContent = `${stored.score} / ${stored.total} балл`;
+                    badge.textContent = `${stored.percent}%`;
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+                } else {
+                    display.textContent = 'Әзірге тапсырылмады';
+                    badge.textContent = '0%';
+                }
+            } catch (e) {}
+        }
+
+        // Қателерді талдау бөлімін ашу/жабу
+        function toggleReview() {
+            const section = document.getElementById('review-section');
+            section.classList.toggle('hidden');
+            if (!section.classList.contains('hidden')) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Шолу сүзгісі
+        function filterReview(type) {
+            const wrongBtn = document.getElementById('filter-wrong-btn');
+            const allBtn = document.getElementById('filter-all-btn');
+            if (type === 'wrong') {
+                wrongBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+                allBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700';
+            } else {
+                allBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
+                wrongBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700';
+            }
+            renderReviewList(type);
+        }
+
+        // Шолу тізімін рендерлеу
+        function renderReviewList(type) {
+            const listEl = document.getElementById('review-list');
+            listEl.innerHTML = '';
+
+            const items = type === 'wrong' ? userAnswers.filter(a => !a.isCorrect) : userAnswers;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 text-center rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-sm font-medium">
+                        Қате жауап жоқ! Барлық сұраққа дұрыс жауап бердіңіз! 🌟
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${item.isCorrect ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-rose-500/30 bg-rose-500/5'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <p class="text-sm font-bold text-white leading-snug">${idx + 1}. ${item.question}</p>
+                        <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-md ${item.isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                            ${item.isCorrect ? 'Дұрыс' : 'Қате'}
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm space-y-1">
+                        <p class="${item.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                            <span class="text-slate-400">Сіздің жауабыңыз:</span> ${item.selectedAnswer}
+                        </p>
+                        ${!item.isCorrect ? `<p class="text-emerald-300 font-medium"><span class="text-slate-400 font-normal">Дұрыс жауап:</span> ${item.correctAnswer}</p>` : ''}
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        // Басты бетке оралу
+        function goHome() {
+            if (!quizScreen.classList.contains('hidden')) {
+                confirmExit();
+                return;
+            }
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+            loadHighScore();
+        }
+
+        // Шығу модалы
+        function confirmExit() {
+            const modal = document.getElementById('exit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeExitModal() {
+            const modal = document.getElementById('exit-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function confirmExitAction() {
+            closeExitModal();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            homeScreen.classList.remove('hidden');
+            loadHighScore();
+        }
+
+        // Сілтемені көшіру (iFrame-де жұмыс істеуі үшін execCommand қолданылады)
+        function copyShareLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Сілтеме алмасу буферіне көшірілді!');
+            } catch (err) {
+                showToast('Сілтемені көшіру мүмкін болмады');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Тост хабарлама көрсету
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
